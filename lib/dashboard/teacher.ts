@@ -47,7 +47,7 @@ export type TeacherOverview = {
 
 function demoTeacherOverview(): TeacherOverview {
   const activeTasks = demoTasks.filter(
-    (t) => t.owner === "DP" && t.status !== "done",
+    (t) => t.owner === "ET" && t.status !== "done",
   );
   const recent = demoReflections[0];
   return {

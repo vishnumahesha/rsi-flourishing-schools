@@ -6,7 +6,7 @@
  *
  * Demo data is returned ONLY when Supabase is unconfigured (!supabase) or
  * NEXT_PUBLIC_ENABLE_DEMO_FALLBACK=true. A real signed-in user with an empty
- * org receives real empty results, never fake "Riverbend" data.
+ * org receives real empty results, never fake sample-school data.
  *
  * Nothing here fabricates records: fields with no column in the schema
  * (e.g. enrollment, a per-school program "stage") are shown as "—" or derived

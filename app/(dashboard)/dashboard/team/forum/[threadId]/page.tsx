@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, MessageSquare } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { EmptyState } from "@/components/dashboard/primitives";
+import { isAuthDisabled } from "@/lib/demo";
+import { demoThreadDetail } from "@/lib/content/demo";
 import { ReplyForm } from "./ReplyForm";
 
 type ThreadRow = {
@@ -37,6 +39,53 @@ export default async function ThreadDetailPage({
   params: Promise<{ threadId: string }>;
 }) {
   const { threadId } = await params;
+
+  // No-backend mode: render a placeholder thread with no Supabase call.
+  if (isAuthDisabled()) {
+    return (
+      <div className="space-y-6">
+        <Link
+          href={BACK_HREF}
+          className="inline-flex items-center gap-1.5 text-sm text-slate hover:text-navy"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to discussions
+        </Link>
+
+        <header className="rounded-2xl border border-line bg-surface p-6 shadow-soft">
+          <h1 className="font-display text-2xl text-navy sm:text-3xl">
+            {demoThreadDetail.title}
+          </h1>
+          <p className="mt-2 text-sm text-slate">{demoThreadDetail.excerpt}</p>
+          <p className="mt-3 text-xs text-slate">
+            Started by {demoThreadDetail.author} · {demoThreadDetail.date}
+          </p>
+        </header>
+
+        <section aria-label="Replies">
+          <h2 className="mb-3 font-display text-lg text-navy">
+            {demoThreadDetail.replies.length}{" "}
+            {demoThreadDetail.replies.length === 1 ? "reply" : "replies"}
+          </h2>
+          <ol className="space-y-4">
+            {demoThreadDetail.replies.map((reply) => (
+              <li
+                key={reply.id}
+                className="rounded-xl border border-line bg-surface p-5 shadow-soft"
+              >
+                <p className="mb-2 text-xs font-semibold text-slate">
+                  {reply.author} · {reply.date}
+                </p>
+                <p className="whitespace-pre-wrap text-sm text-navy">{reply.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <ReplyForm threadId={threadId} />
+      </div>
+    );
+  }
 
   const supabase = await createClient();
   if (!supabase) {

@@ -1,8 +1,14 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAuthDisabled } from "@/lib/demo";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
+
+  // No-backend mode: skip the session check entirely so no route is gated and
+  // a paused Supabase can never hang or redirect the request. Flip the flag off
+  // to restore the login gate below.
+  if (isAuthDisabled()) return response;
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

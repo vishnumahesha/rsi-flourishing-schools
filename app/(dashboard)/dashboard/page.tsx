@@ -1,11 +1,13 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { dashboardPathForRole } from "@/lib/auth/roles";
+import { isAuthDisabled } from "@/lib/demo";
 
 /** Routes a signed-in user to their role dashboard; demo → applicant. */
 export default async function DashboardIndex() {
   const supabase = await createClient();
-  if (!supabase) redirect("/dashboard/applicant");
+  // No-backend mode: route to a real dashboard without touching Supabase or /login.
+  if (!supabase || isAuthDisabled()) redirect("/dashboard/applicant");
 
   const {
     data: { user },

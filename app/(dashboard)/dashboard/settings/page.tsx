@@ -1,10 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { ROLE_LABELS } from "@/lib/auth/roles";
 import { PageHeading, DashCard } from "@/components/dashboard/primitives";
+import { isAuthDisabled } from "@/lib/demo";
 import { LogoutButton } from "./LogoutButton";
 
 export default async function SettingsPage() {
-  const supabase = await createClient();
+  // No-backend mode: never call Supabase on load; render placeholder account.
+  const supabase = isAuthDisabled() ? null : await createClient();
 
   let email = "";
   let roleLabel = "Member";

@@ -1,5 +1,6 @@
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { createClient } from "@/lib/supabase/server";
+import { isAuthDisabled } from "@/lib/demo";
 
 export default async function DashboardLayout({
   children,
@@ -9,7 +10,9 @@ export default async function DashboardLayout({
   let role: string | null = null;
   let user: { name: string; email: string } | null = null;
 
-  const supabase = await createClient();
+  // No-backend mode: skip the session lookup. DashboardShell infers the sidebar
+  // from the path and shows a placeholder identity when role/user are null.
+  const supabase = isAuthDisabled() ? null : await createClient();
   if (supabase) {
     const {
       data: { user: authUser },

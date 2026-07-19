@@ -84,9 +84,7 @@ export function DashboardShell({
               <SheetContent side="left" className="w-72 p-0">
                 <SheetTitle className="sr-only">Navigation</SheetTitle>
                 <div className="p-5">
-                  <Link href="/" className="inline-flex">
-                    <Logo />
-                  </Link>
+                  <Logo />
                 </div>
                 <SidebarNav
                   nav={nav}
@@ -95,9 +93,9 @@ export function DashboardShell({
                 />
               </SheetContent>
             </Sheet>
-            <Link href="/" className="hidden sm:inline-flex">
+            <span className="hidden sm:inline-flex">
               <Logo />
-            </Link>
+            </span>
           </div>
 
           <div className="ml-auto flex items-center gap-2">

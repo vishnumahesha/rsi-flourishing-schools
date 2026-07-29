@@ -1,6 +1,7 @@
 import {
   LayoutDashboard,
   Sparkles,
+  HeartPulse,
   BookOpen,
   Users,
   FileText,
@@ -50,6 +51,7 @@ const NAV: Record<string, DashNavSection[]> = {
       heading: "School",
       items: [
         { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+        { label: "Student Wellbeing", href: "/dashboard/admin/wellbeing", icon: HeartPulse },
         { label: "AI Analysis", href: "/dashboard/admin/analysis", icon: Sparkles },
         { label: "Growth Plan", href: "/dashboard/admin/plan", icon: ClipboardList },
       ],

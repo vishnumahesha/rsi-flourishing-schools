@@ -4,6 +4,9 @@ import {
   HeartPulse,
   Target,
   Lightbulb,
+  LayoutPanelLeft,
+  Upload,
+  CalendarClock,
   BookOpen,
   Users,
   FileText,
@@ -23,6 +26,10 @@ export interface DashNavItem {
   label: string;
   href: string;
   icon: LucideIcon;
+  /** When present, this item renders as an expandable group of sub-links. */
+  items?: DashNavItem[];
+  /** Highlight only on an exact path match (not on nested sub-routes). */
+  exact?: boolean;
 }
 
 export interface DashNavSection {
@@ -52,7 +59,17 @@ const NAV: Record<string, DashNavSection[]> = {
     {
       heading: "School",
       items: [
-        { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+        { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard, exact: true },
+        {
+          label: "School Workspace",
+          href: "/dashboard/admin/workspace",
+          icon: LayoutPanelLeft,
+          items: [
+            { label: "Overview", href: "/dashboard/admin/workspace", icon: LayoutPanelLeft },
+            { label: "Upload results", href: "/dashboard/admin/workspace/upload", icon: Upload },
+            { label: "Annual cycle", href: "/dashboard/admin/workspace/annual-cycle", icon: CalendarClock },
+          ],
+        },
         { label: "Student Wellbeing", href: "/dashboard/admin/wellbeing", icon: HeartPulse },
         { label: "Goals", href: "/dashboard/admin/goals", icon: Target },
         { label: "AI Analysis", href: "/dashboard/admin/analysis", icon: Sparkles },

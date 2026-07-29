@@ -14,7 +14,15 @@ export function slugify(input: string) {
 }
 
 export function formatDate(d: string | Date) {
-  const date = typeof d === "string" ? new Date(d) : d;
+  let date: Date;
+  if (typeof d === "string") {
+    // Parse date-only strings (YYYY-MM-DD) as LOCAL time, not UTC, so they
+    // don't roll back a day in UTC-negative timezones.
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+    date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(d);
+  } else {
+    date = d;
+  }
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",

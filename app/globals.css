@@ -17,6 +17,7 @@
   --surface: #fffdf7;
   --gold: #c0993f;
   --gold-soft: #e7d6a6;
+  --gold-ink: #7a5f1e; /* text-safe gold: AA on gold-tinted surfaces (~5.3:1) */
   --slate: #51607a;
   --mist: #a7bed0;
   --sage: #8fa889;
@@ -48,6 +49,7 @@
   --color-surface: var(--surface);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
   --color-slate: var(--slate);
   --color-mist: var(--mist);
   --color-sage: var(--sage);

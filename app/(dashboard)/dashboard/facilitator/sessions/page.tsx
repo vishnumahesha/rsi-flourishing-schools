@@ -30,14 +30,18 @@ export default async function FacilitatorSessions() {
         )}
       </DashCard>
       <DashCard title="Past sessions">
-        <ul className="divide-y divide-line">
-          {data.past.map((s) => (
-            <li key={s.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-              <div className="min-w-0"><div className="font-medium text-navy">{s.title}</div><div className="text-xs text-slate">{s.dateLabel}</div></div>
-              <Badge variant="muted" className="ml-auto">Completed</Badge>
-            </li>
-          ))}
-        </ul>
+        {data.past.length === 0 ? (
+          <p className="text-sm text-slate">No past sessions yet.</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {data.past.map((s) => (
+              <li key={s.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                <div className="min-w-0"><div className="font-medium text-navy">{s.title}</div><div className="text-xs text-slate">{s.dateLabel}</div></div>
+                <Badge variant="muted" className="ml-auto">Completed</Badge>
+              </li>
+            ))}
+          </ul>
+        )}
       </DashCard>
     </>
   );

@@ -9,7 +9,7 @@ const badgeVariants = cva(
       variant: {
         default: "border-transparent bg-navy/8 text-navy",
         crimson: "border-transparent bg-crimson-soft text-crimson",
-        gold: "border-gold/30 bg-gold/12 text-[color:var(--gold)]",
+        gold: "border-gold/30 bg-gold/12 text-[color:var(--gold-ink)]",
         sage: "border-transparent bg-sage/18 text-[#43603f]",
         outline: "border-line-strong text-slate",
         success: "border-transparent bg-emerald-500/12 text-emerald-700",

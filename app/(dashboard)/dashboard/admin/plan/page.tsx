@@ -1,10 +1,10 @@
-import { PageHeading, DashCard, DemoNotice } from "@/components/dashboard/primitives";
+import { PageHeading, DashCard, DemoNotice, EmptyState } from "@/components/dashboard/primitives";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { getResource } from "@/lib/content/resources";
 import { getAdminPlan } from "@/lib/dashboard/admin-sub";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Target } from "lucide-react";
 
 const linkedResources: Record<string, string[]> = {
   belonging: ["morning-belonging-circles"],
@@ -21,8 +21,16 @@ export default async function GrowthPlan() {
         description="Each focus area pairs a measurable goal with low-lift practices from the resource library."
       />
       {data.isDemo && <DemoNotice />}
-      <div className="space-y-5">
-        {data.growthAreas.map((g) => {
+      {data.growthAreas.length === 0 ? (
+        <EmptyState
+          icon={Target}
+          title="No growth areas yet"
+          description="Run an AI analysis of your school to draft a set of focus areas and low-lift practices."
+          cta={{ label: "Run AI analysis", href: "/dashboard/admin/analysis" }}
+        />
+      ) : (
+        <div className="space-y-5">
+          {data.growthAreas.map((g) => {
           const slugs = linkedResources[g.domain] ?? [];
           return (
             <DashCard key={g.id} title={g.title} action={<Badge variant={g.planning ? "muted" : "gold"}>{g.statusLabel}</Badge>}>
@@ -54,8 +62,9 @@ export default async function GrowthPlan() {
               )}
             </DashCard>
           );
-        })}
-      </div>
+          })}
+        </div>
+      )}
     </>
   );
 }

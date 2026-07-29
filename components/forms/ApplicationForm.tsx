@@ -251,7 +251,7 @@ export function ApplicationForm() {
                 control={control}
                 name="participatedInProject"
                 render={({ field }) => (
-                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} />
+                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} label="Has your school or network participated in the Flourishing Schools Project?" />
                 )}
               />
             </FieldShell>
@@ -264,7 +264,7 @@ export function ApplicationForm() {
                 control={control}
                 name="completedSurvey"
                 render={({ field }) => (
-                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} />
+                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} label="Have you completed the Flourishing Schools Survey?" />
                 )}
               />
             </FieldShell>
@@ -277,7 +277,7 @@ export function ApplicationForm() {
                 control={control}
                 name="hasReport"
                 render={({ field }) => (
-                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} />
+                  <RadioRow name={field.name} value={field.value} onChange={field.onChange} options={yesNo} label="Do you have a Flourishing Schools report?" />
                 )}
               />
             </FieldShell>
@@ -294,6 +294,7 @@ export function ApplicationForm() {
                     name={field.name}
                     value={field.value}
                     onChange={field.onChange}
+                    label="Are you applying as an individual school or a network?"
                     options={[
                       { value: "single", label: "Individual school" },
                       { value: "network", label: "Network of schools" },

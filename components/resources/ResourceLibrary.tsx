@@ -114,15 +114,17 @@ function FilterGroup({
   onChange: (v: string) => void;
   options: { value: string; label: string }[];
 }) {
+  const labelId = React.useId();
   return (
-    <div className="mb-5 last:mb-0">
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{label}</div>
+    <div className="mb-5 last:mb-0" role="group" aria-labelledby={labelId}>
+      <div id={labelId} className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{label}</div>
       <div className="flex flex-wrap gap-1.5">
         {options.map((o) => (
           <button
             key={o.value}
             type="button"
             onClick={() => onChange(o.value)}
+            aria-pressed={value === o.value}
             className={cn(
               "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
               value === o.value

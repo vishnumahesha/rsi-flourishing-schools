@@ -6,7 +6,6 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
@@ -104,7 +103,10 @@ export function DashboardShell({
             </span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-2.5 text-sm hover:bg-paper">
+                <button
+                  aria-label="Account menu"
+                  className="flex items-center gap-2 rounded-full border border-line py-1 pl-1 pr-2.5 text-sm hover:bg-paper"
+                >
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-[0.7rem] font-bold text-ivory">
                     {initials(display.name)}
                   </span>
@@ -164,7 +166,7 @@ function SidebarNav({
     <nav className="space-y-6 p-4">
       {nav.map((section) => (
         <div key={section.heading}>
-          <div className="px-3 pb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate/70">
+          <div className="px-3 pb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-slate">
             {section.heading}
           </div>
           <ul className="space-y-1">
@@ -178,6 +180,7 @@ function SidebarNav({
                   <Link
                     href={item.href}
                     onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
                       "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                       active

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeading, DashCard, DemoNotice } from "@/components/dashboard/primitives";
+import { PageHeading, DashCard, DemoNotice, EmptyState } from "@/components/dashboard/primitives";
 import { getTeamForum } from "@/lib/dashboard/team";
 import { ForumClientShell } from "./ForumClientShell";
 import { MessageSquare } from "lucide-react";
@@ -15,8 +15,15 @@ export default async function ForumPage() {
       />
       {isDemo && <DemoNotice />}
       <ForumClientShell isDemo={isDemo}>
-        <div className="space-y-3">
-          {threads.map((t) => (
+        {threads.length === 0 ? (
+          <EmptyState
+            icon={MessageSquare}
+            title="No discussions yet"
+            description="Start the first thread to share what's working, ask a question, or compare notes with your team."
+          />
+        ) : (
+          <div className="space-y-3">
+            {threads.map((t) => (
             <Link
               key={t.id}
               href={`/dashboard/team/forum/${t.id}`}
@@ -37,10 +44,11 @@ export default async function ForumPage() {
                     </div>
                   </div>
                 </div>
-              </DashCard>
-            </Link>
-          ))}
-        </div>
+                </DashCard>
+              </Link>
+            ))}
+          </div>
+        )}
       </ForumClientShell>
     </>
   );

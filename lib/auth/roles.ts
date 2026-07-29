@@ -14,6 +14,7 @@ export const ROLE_LABELS: Record<string, string> = {
   public_user: "Public",
   applicant: "Applicant",
   school_admin: "School Administrator",
+  educator: "Educator",
   teacher: "Teacher",
   school_team_member: "School Team Member",
   rsi_facilitator: "RSI Facilitator",
@@ -31,8 +32,9 @@ export function dashboardPathForRole(role?: string | null): string {
     case "school_team_member":
       return "/dashboard/team";
     case "rsi_facilitator":
-    case "platform_admin":
       return "/dashboard/facilitator";
+    case "platform_admin":
+      return "/dashboard/console";
     default:
       return "/dashboard/applicant";
   }

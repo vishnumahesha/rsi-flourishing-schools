@@ -7,6 +7,12 @@ import {
   LayoutPanelLeft,
   Upload,
   CalendarClock,
+  Building2,
+  Network,
+  Activity,
+  FileSignature,
+  ScrollText,
+  Library,
   BookOpen,
   Users,
   FileText,
@@ -122,7 +128,31 @@ const NAV: Record<string, DashNavSection[]> = {
     ACCOUNT_SECTION,
   ],
 };
-NAV.platform_admin = NAV.rsi_facilitator;
+NAV.platform_admin = [
+  {
+    heading: "Platform",
+    items: [
+      { label: "Console home", href: "/dashboard/console", icon: LayoutDashboard, exact: true },
+      { label: "Organizations", href: "/dashboard/console/organizations", icon: Building2 },
+    ],
+  },
+  {
+    heading: "Network",
+    items: [
+      { label: "Analytics", href: "/dashboard/console/network/analytics", icon: Network },
+      { label: "Ingestion", href: "/dashboard/console/network/ingestion", icon: Activity },
+    ],
+  },
+  {
+    heading: "Operations",
+    items: [
+      { label: "Contracts", href: "/dashboard/console/contracts", icon: FileSignature },
+      { label: "Audit log", href: "/dashboard/console/audit-log", icon: ScrollText },
+      { label: "Knowledge base", href: "/dashboard/console/knowledge-base", icon: Library },
+    ],
+  },
+  ACCOUNT_SECTION,
+];
 
 export function getDashboardNav(role?: string | null): DashNavSection[] {
   return NAV[role ?? ""] ?? NAV.school_admin;
@@ -130,6 +160,7 @@ export function getDashboardNav(role?: string | null): DashNavSection[] {
 
 /** Infer the role from a dashboard path (used for demo previews w/o auth). */
 export function inferRoleFromPath(pathname: string): string | null {
+  if (pathname.startsWith("/dashboard/console")) return "platform_admin";
   if (pathname.startsWith("/dashboard/applicant")) return "applicant";
   if (pathname.startsWith("/dashboard/admin")) return "school_admin";
   if (pathname.startsWith("/dashboard/teacher")) return "teacher";
